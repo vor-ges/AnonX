@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "X Account Switcher Name/ID Hider",
-  "version": "1.2.0",
+  "name": "AnonX",
+  "version": "2.0.0",
   "description": "Masks display names and IDs (@handle) shown in the X account switcher menu. Masking of author names/IDs in the timeline can be toggled on/off by clicking the toolbar icon.",
   "permissions": ["storage"],
   "background": {
@@ -16,5 +16,12 @@
       "js": ["content.js"],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "icons": {
+    "16": "icons/AnonX-16.png",
+    "32": "icons/AnonX-32.png",
+    "48": "icons/AnonX-48.png",
+    "128": "icons/AnonX-128.png",
+    "512": "icons/AnonX-512.png"
+  }
 }

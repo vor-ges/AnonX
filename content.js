@@ -160,8 +160,41 @@
   // Settings (timeline toggle)
   // ============================================================
 
+  // On-page indicator: a small dot in the bottom-left corner.
+  // Green = timeline masking ON, gray = OFF. Clicking it also toggles the setting.
+  let indicatorEl = null;
+
+  function updateIndicator(enabled) {
+    if (!indicatorEl) {
+      indicatorEl = document.createElement('div');
+      indicatorEl.id = 'xhide-indicator';
+      indicatorEl.style.cssText = [
+        'position:fixed',
+        'left:12px',
+        'bottom:12px',
+        'width:14px',
+        'height:14px',
+        'border-radius:50%',
+        'border:2px solid rgba(255,255,255,0.7)',
+        'box-shadow:0 0 4px rgba(0,0,0,0.5)',
+        'z-index:2147483647',
+        'cursor:pointer',
+        'opacity:0.85'
+      ].join(';');
+      indicatorEl.addEventListener('click', () => {
+        chrome.storage.local.set({ maskTimeline: !timelineMaskEnabled });
+      });
+      (document.body || document.documentElement).appendChild(indicatorEl);
+    }
+    indicatorEl.style.background = enabled ? '#2e7d32' : '#757575';
+    indicatorEl.title = enabled
+      ? 'X Name/ID Hider: timeline masking ON (click to turn off)'
+      : 'X Name/ID Hider: timeline masking OFF (click to turn on)';
+  }
+
   function applyTimelineSetting(enabled) {
     timelineMaskEnabled = enabled;
+    updateIndicator(enabled);
     if (enabled) {
       scanTimeline(document);
     } else {
@@ -172,6 +205,7 @@
   if (chrome && chrome.storage && chrome.storage.local) {
     chrome.storage.local.get({ maskTimeline: true }, (items) => {
       timelineMaskEnabled = items.maskTimeline;
+      updateIndicator(timelineMaskEnabled);
       scanTimeline(document);
     });
 

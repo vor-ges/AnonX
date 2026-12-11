@@ -1,11 +1,10 @@
-
-# X ID Hider
+# AnonX
 
 A browser extension for masking display names and account IDs on X.
 
 ## Concept
 
-X ID Hider was created to help keep account names and IDs out of view while using X.
+AnonX was created to help keep account names and IDs out of view while using X.
 
 The extension provides two masking functions: one for the account-switching interface and another for author information displayed on the timeline.
 

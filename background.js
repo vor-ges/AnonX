@@ -1,11 +1,11 @@
-// Service worker: clicking the toolbar icon toggles timeline masking,
-// and the icon badge shows the current state (ON / OFF).
+// Service worker: clicking the toolbar icon toggles timeline masking.
+// The current state is shown by the dot on the page (see content.js),
+// so no badge text is displayed on the icon.
 
 const DEFAULT_ENABLED = true;
 
 function updateBadge(enabled) {
-  chrome.action.setBadgeText({ text: enabled ? 'ON' : 'OFF' });
-  chrome.action.setBadgeBackgroundColor({ color: enabled ? '#2e7d32' : '#757575' });
+  chrome.action.setBadgeText({ text: '' }); // clear any badge text
   chrome.action.setTitle({
     title: enabled
       ? 'X Name/ID Hider: timeline masking ON (click to turn off)'
