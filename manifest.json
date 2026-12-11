@@ -1,12 +1,14 @@
 {
   "manifest_version": 3,
   "name": "X Account Switcher Name/ID Hider",
-  "version": "1.1.0",
-  "description": "Masks display names and IDs (@handle) shown in the X account switcher menu. Masking of author names/IDs in the timeline can be toggled on/off.",
+  "version": "1.2.0",
+  "description": "Masks display names and IDs (@handle) shown in the X account switcher menu. Masking of author names/IDs in the timeline can be toggled on/off by clicking the toolbar icon.",
   "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
-    "default_popup": "popup.html",
-    "default_title": "X Name/ID Hider Settings"
+    "default_title": "X Name/ID Hider"
   },
   "content_scripts": [
     {
