@@ -6,7 +6,7 @@ const DEFAULT_ENABLED = true;
 
 // Optional: path to your own base icon inside the extension folder.
 // If the file is missing, a simple default icon is drawn instead.
-const BASE_ICON_PATH = 'icons/icon128.png';
+const BASE_ICON_PATH = 'icons/AnonX-128.png';
 
 const COLOR_ON = '#22c55e';   // green
 const COLOR_OFF = '#9ca3af';  // gray
@@ -74,8 +74,8 @@ async function updateIcon(enabled) {
   chrome.action.setBadgeText({ text: '' });
   chrome.action.setTitle({
     title: enabled
-      ? 'X Name/ID Hider: timeline masking ON (click to turn off)'
-      : 'X Name/ID Hider: timeline masking OFF (click to turn on)'
+      ? 'AnonX: timeline masking ON (click to turn off)'
+      : 'AnonX: timeline masking OFF (click to turn on)'
   });
 }
 
