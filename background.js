@@ -4,8 +4,6 @@
 
 const DEFAULT_ENABLED = true;
 
-// Optional: path to your own base icon inside the extension folder.
-// If the file is missing, a simple default icon is drawn instead.
 const BASE_ICON_PATH = 'icons/AnonX-128.png';
 
 const COLOR_ON = '#22c55e';   // green
@@ -28,26 +26,7 @@ async function drawIcon(size, enabled) {
   const ctx = canvas.getContext('2d');
 
   const base = await loadBaseBitmap();
-  if (base) {
-    ctx.drawImage(base, 0, 0, size, size);
-  } else {
-    // Default icon: dark rounded square with a white "X"
-    const r = size * 0.22;
-    ctx.fillStyle = '#14171a';
-    ctx.beginPath();
-    ctx.moveTo(r, 0);
-    ctx.arcTo(size, 0, size, size, r);
-    ctx.arcTo(size, size, 0, size, r);
-    ctx.arcTo(0, size, 0, 0, r);
-    ctx.arcTo(0, 0, size, 0, r);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `bold ${Math.round(size * 0.62)}px sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('X', size / 2, size / 2 + size * 0.03);
-  }
+  ctx.drawImage(base, 0, 0, size, size);
 
   // State dot at the bottom-right corner (white ring keeps it readable)
   const dotR = size * 0.27;
@@ -71,7 +50,6 @@ async function updateIcon(enabled) {
     imageData[size] = await drawIcon(size, enabled);
   }
   chrome.action.setIcon({ imageData });
-  chrome.action.setBadgeText({ text: '' });
   chrome.action.setTitle({
     title: enabled
       ? 'AnonX: timeline masking ON (click to turn off)'

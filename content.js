@@ -169,17 +169,15 @@
     }
   }
 
-  if (chrome && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get({ maskTimeline: true }, (items) => {
-      timelineMaskEnabled = items.maskTimeline;
-      scanTimeline(document);
-    });
+  chrome.storage.local.get({ maskTimeline: true }, (items) => {
+    timelineMaskEnabled = items.maskTimeline;
+    scanTimeline(document);
+  });
 
-    chrome.storage.onChanged.addListener((changes, area) => {
-      if (area !== 'local' || !changes.maskTimeline) return;
-      applyTimelineSetting(changes.maskTimeline.newValue);
-    });
-  }
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes.maskTimeline) return;
+    applyTimelineSetting(changes.maskTimeline.newValue);
+  });
 
   // ============================================================
   // Run
@@ -197,16 +195,12 @@
       mutation.addedNodes.forEach((node) => {
         if (node.nodeType !== Node.ELEMENT_NODE) return;
 
-        if (node.matches) {
-          if (node.matches(MASK_SELECTOR)) processSwitcherContainer(node);
-          if (node.matches(LOGOUT_SELECTOR)) processLogoutContainer(node);
-          if (node.matches(TIMELINE_NAME_SELECTOR)) processTimelineContainer(node);
-        }
-        if (node.querySelectorAll) {
-          node.querySelectorAll(MASK_SELECTOR).forEach(processSwitcherContainer);
-          node.querySelectorAll(LOGOUT_SELECTOR).forEach(processLogoutContainer);
-          node.querySelectorAll(TIMELINE_NAME_SELECTOR).forEach(processTimelineContainer);
-        }
+        if (node.matches(MASK_SELECTOR)) processSwitcherContainer(node);
+        if (node.matches(LOGOUT_SELECTOR)) processLogoutContainer(node);
+        if (node.matches(TIMELINE_NAME_SELECTOR)) processTimelineContainer(node);
+        node.querySelectorAll(MASK_SELECTOR).forEach(processSwitcherContainer);
+        node.querySelectorAll(LOGOUT_SELECTOR).forEach(processLogoutContainer);
+        node.querySelectorAll(TIMELINE_NAME_SELECTOR).forEach(processTimelineContainer);
       });
     }
   });
