@@ -26,7 +26,7 @@ async function drawIcon(size, enabled) {
   const ctx = canvas.getContext('2d');
 
   const base = await loadBaseBitmap();
-  ctx.drawImage(base, 0, 0, size, size);
+  if (base) ctx.drawImage(base, 0, 0, size, size);
 
   // State dot at the bottom-right corner (white ring keeps it readable)
   const dotR = size * 0.27;
