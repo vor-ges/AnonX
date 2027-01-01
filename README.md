@@ -13,7 +13,7 @@ Account-switching elements are always masked, while timeline masking can be enab
 ## Overview
 
 - **Platform:** Chromium-based browsers supporting Manifest V3
-- **Version:** 2.0.0
+- **Version:** 3.0.0
 - **Supported Websites:** `x.com`, `twitter.com`
 
 ## Features

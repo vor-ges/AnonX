@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AnonX",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Masks display names and IDs (@handle) shown in the X account switcher menu. Masking of author names/IDs in the timeline can be toggled on/off by clicking the toolbar icon.",
   "permissions": ["storage"],
   "background": {
